@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h3>User Profile Dashboard (Exercise 2)</h3>
+    <p><b>Email:</b> {{ current_user.email }} | <b>Role:</b> {{ current_user.role|upper }}</p>
+    <p><b>Display Name:</b> {{ current_user.display_name or 'Not set yet' }}</p>
+    {% if current_user.image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" width="120" alt="Profile Picture">
+    {% else %}
+        <p><i>No profile picture uploaded yet.</i></p>
+    {% endif %}
+</div>
+<div class="card">
+    <h4>Update Display Name & Profile Picture (.jpg, .png, .jpeg)</h4>
+    <form method="POST" enctype="multipart/form-data">
+        <p>Display Name:<br><input type="text" name="display_name" value="{{ current_user.display_name or '' }}" required></p>
+        <p>Profile Picture:<br><input type="file" name="profile_pic" accept=".jpg,.jpeg,.png"></p>
+        <button type="submit">Save Profile</button>
+    </form>
+</div>
+{% endblock %}

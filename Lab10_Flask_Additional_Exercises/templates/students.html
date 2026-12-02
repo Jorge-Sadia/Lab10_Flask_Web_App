@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Role-Based Student Management (Exercise 1)</h3>
+<p>Logged in as: <b>{{ current_user.display_name or current_user.email }}</b> (Role: <b>{{ current_user.role|upper }}</b>)</p>
+
+{% if current_user.role == 'admin' %}
+<div class="card">
+    <h4>Admin Control: Add Student</h4>
+    <form method="POST" action="{{ url_for('add_student') }}">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Add Student</button>
+    </form>
+</div>
+{% else %}
+<p><i>Viewer Mode: Read-only access (Admin privileges required to add or delete students).</i></p>
+{% endif %}
+
+<ul>
+    {% for s in students %}
+    <li>
+        <b>{{ s.full_name }}</b> ({{ s.email }})
+        {% if current_user.role == 'admin' %}
+            - <a href="{{ url_for('delete_student', id=s.id) }}">Delete</a>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
